@@ -114,6 +114,13 @@ include 'inc/navbar.php';
             <p style="color: #cccccc; margin-bottom: 20px;">Check your 767 gaming statistics.</p>
             <a href="view_matches.php" style="display: inline-block; padding: 10px 20px; background: #6bcf7f; color: #000; text-decoration: none; border-radius: 5px; font-weight: 500;">View Stats</a>
         </div>
+
+        <div class="card">
+            <i class="fas fa-calendar-alt" style="font-size: 48px; color: #c792ea; margin-bottom: 20px;"></i>
+            <h3 style="font-size: 24px; font-weight: 600; margin-bottom: 15px;">Events</h3>
+            <p style="color: #cccccc; margin-bottom: 20px;">View the calendar of events and add event images.</p>
+            <a href="calendar.php" style="display: inline-block; padding: 10px 20px; background: #c792ea; color: #000; text-decoration: none; border-radius: 5px; font-weight: 500;">View Calendar</a>
+        </div>
     </div>
 
 </div>
