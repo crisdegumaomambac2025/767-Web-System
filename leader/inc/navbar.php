@@ -585,6 +585,11 @@
                         <i class="fas fa-chart-line"></i> Stats
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a href="calendar.php" class="nav-link">
+                        <i class="fas fa-calendar-alt"></i> Events
+                    </a>
+                </li>
                 <li class="nav-item dropdown">
                     <a href="#" class="nav-link" id="settings-toggle">
                         <img src="../images/profile_picture/<?php echo htmlspecialchars($user['profile_picture'] ?: 'trigger_pp.png'); ?>" alt="Profile" class="profile-pic">

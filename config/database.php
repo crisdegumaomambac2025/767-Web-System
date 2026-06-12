@@ -597,4 +597,68 @@ function getHighestSeverityForUser($pdo, $userId) {
         return 0;
     }
 }
+
+// Function to get all calendar events for a given month/year
+function getCalendarEventsForMonth($pdo, $year, $month) {
+    try {
+        $sql = "SELECT c.id, c.event_date, c.title, c.image, c.created_by, c.created_at, u.name AS created_by_name
+                FROM calendar_events c
+                LEFT JOIN users u ON c.created_by = u.id
+                WHERE YEAR(c.event_date) = :year AND MONTH(c.event_date) = :month
+                ORDER BY c.event_date ASC, c.id ASC";
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindValue(':year', (int)$year, PDO::PARAM_INT);
+        $stmt->bindValue(':month', (int)$month, PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    } catch (PDOException $e) {
+        error_log("Error fetching calendar events: " . $e->getMessage());
+        return [];
+    }
+}
+
+// Function to get a single calendar event by ID
+function getCalendarEventById($pdo, $id) {
+    try {
+        $stmt = $pdo->prepare("SELECT id, event_date, title, image, created_by FROM calendar_events WHERE id = :id");
+        $stmt->bindValue(':id', (int)$id, PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetch();
+    } catch (PDOException $e) {
+        error_log("Error fetching calendar event by ID: " . $e->getMessage());
+        return false;
+    }
+}
+
+// Function to add a calendar event (with an uploaded image)
+function addCalendarEvent($pdo, $eventDate, $image, $title = null, $createdBy = null) {
+    try {
+        $stmt = $pdo->prepare("INSERT INTO calendar_events (event_date, title, image, created_by)
+                               VALUES (:event_date, :title, :image, :created_by)");
+        $stmt->bindValue(':event_date', $eventDate);
+        $stmt->bindValue(':title', ($title !== null && $title !== '') ? $title : null);
+        $stmt->bindValue(':image', $image);
+        if ($createdBy !== null) {
+            $stmt->bindValue(':created_by', (int)$createdBy, PDO::PARAM_INT);
+        } else {
+            $stmt->bindValue(':created_by', null, PDO::PARAM_NULL);
+        }
+        return $stmt->execute();
+    } catch (PDOException $e) {
+        error_log("Error adding calendar event: " . $e->getMessage());
+        return false;
+    }
+}
+
+// Function to delete a calendar event
+function deleteCalendarEvent($pdo, $id) {
+    try {
+        $stmt = $pdo->prepare("DELETE FROM calendar_events WHERE id = :id");
+        $stmt->bindValue(':id', (int)$id, PDO::PARAM_INT);
+        return $stmt->execute();
+    } catch (PDOException $e) {
+        error_log("Error deleting calendar event: " . $e->getMessage());
+        return false;
+    }
+}
 ?>
